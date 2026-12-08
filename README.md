@@ -42,8 +42,11 @@ change another's data.
 
 ## Run it
 
+Use **Python 3.12 or 3.13** (the Dockerfile uses 3.12). Newer versions such as 3.15 fail to
+install, because `onnxruntime` has no packages for them yet.
+
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
+python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env        # fill in DATABASE_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 uvicorn app.main:create_app --factory --reload
