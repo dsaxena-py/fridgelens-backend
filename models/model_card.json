@@ -1,0 +1,123 @@
+{
+  "name": "meallens-yolo11s-v1",
+  "architecture": "yolo11s",
+  "weights_uri": "meallens-yolo11s-v1.onnx",
+  "sha256": "cbbf1c1d4f360dae8055f1a03137768d9c85571f15d37b9814ca79fdd494bccb",
+  "input_size": 640,
+  "conf_threshold": 0.35,
+  "iou_threshold": 0.5,
+  "output": "raw head (1, 4 + num_classes, N): cx, cy, w, h in input pixels, then class scores; NMS not included",
+  "classes": [
+    {
+      "index": 0,
+      "slug": "apple"
+    },
+    {
+      "index": 1,
+      "slug": "banana"
+    },
+    {
+      "index": 2,
+      "slug": "orange"
+    },
+    {
+      "index": 3,
+      "slug": "lemon"
+    },
+    {
+      "index": 4,
+      "slug": "strawberry"
+    },
+    {
+      "index": 5,
+      "slug": "tomato"
+    },
+    {
+      "index": 6,
+      "slug": "potato"
+    },
+    {
+      "index": 7,
+      "slug": "onion"
+    },
+    {
+      "index": 8,
+      "slug": "garlic"
+    },
+    {
+      "index": 9,
+      "slug": "carrot"
+    },
+    {
+      "index": 10,
+      "slug": "cucumber"
+    },
+    {
+      "index": 11,
+      "slug": "bell_pepper"
+    },
+    {
+      "index": 12,
+      "slug": "broccoli"
+    },
+    {
+      "index": 13,
+      "slug": "cauliflower"
+    },
+    {
+      "index": 14,
+      "slug": "cabbage"
+    },
+    {
+      "index": 15,
+      "slug": "leafy_greens"
+    },
+    {
+      "index": 16,
+      "slug": "mushroom"
+    },
+    {
+      "index": 17,
+      "slug": "eggplant"
+    },
+    {
+      "index": 18,
+      "slug": "egg"
+    },
+    {
+      "index": 19,
+      "slug": "milk"
+    },
+    {
+      "index": 20,
+      "slug": "cheese"
+    },
+    {
+      "index": 21,
+      "slug": "yogurt"
+    },
+    {
+      "index": 22,
+      "slug": "butter"
+    },
+    {
+      "index": 23,
+      "slug": "chicken"
+    },
+    {
+      "index": 24,
+      "slug": "bread"
+    }
+  ],
+  "metrics": {
+    "split": "val",
+    "images": 429,
+    "precision": 0.7365,
+    "recall": 0.6855,
+    "f1": 0.7037,
+    "map50": 0.7174,
+    "map50_95": 0.5494,
+    "cpu_ms_p50": 139.3
+  },
+  "exported_at": "2026-12-08T18:44:18+00:00"
+}

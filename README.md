@@ -63,6 +63,22 @@ The model is trained and exported in `fridgelens-ai`. To deploy one:
 3. Set `DETECTOR=onnx` and `MODEL_PATH=models/<name>.onnx`, then restart. `/health` should show
    the model name and its `model_versions` id.
 
+### Model in `models/`
+
+`meallens-yolo11s-v1` (YOLO11s, 640 px, confidence threshold 0.35), trained 2026-12-08 on Kaggle with
+`fridgelens-ai` `f016594`: Open Images (17 classes) plus the two Universe phone-photo subsets, 50
+epochs, best at epoch 31. About 140 ms per photo on CPU.
+
+| Measured on | mAP@0.5 | Macro P / R / F1 |
+| --- | --- | --- |
+| Validation split (429 images, also used to pick the threshold) | 0.717 | 0.74 / 0.69 / 0.70 |
+| 110 unseen non-phone photos from vegetables-2a164 (stock and market shots) | – | 0.58 / 0.37 / 0.43 |
+
+Known gaps: garlic, cauliflower, leafy_greens and butter had no training photos and are never
+detected; eggplant is missed outside its one source set and whole onions in a scene are often
+missed. There is no test split yet, because the test set is made only of our own table photos.
+Treat it as a first model to build the app against, not the final detector.
+
 Inference uses ONNX Runtime on CPU through `app/vision/onnx_infer.py`, a copy of
 `fridgelens-ai/meallens_ai/onnx_infer.py`. Keep the two in sync.
 
